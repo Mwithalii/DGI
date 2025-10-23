@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <!-- changed the responsive meta to ensure responsiveness on different devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Moved the CSS styling to its own file and linked it with the html for easier maintainability -->
+    <link rel="stylesheet" href="style.css">
+
+    <title>Museum of Care — Visual Assemblies</title>
+</head>
+
+<body>
+    <div class="container">
+        <header id="top">
+            <!-- cleaned up the heading and removed the deprecated <font> tag -->
+            <h1 id="title">Visual Assemblies <span class="muted">— Museum of Care</span></h1>
+
+            <!-- made the nav semantic and added aria-label for accessibility -->
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="/rooms">Rooms</a></li>
+                    <li><a href="/visual-assemblies" aria-current="page">Visual Assemblies</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero" aria-labelledby="intro">
+
+            <!-- removed the duplicate id attributes -->
+            <h2 id="intro">Collective mapping and discussion format</h2>
+            <p>Visual Assemblies are open public events where participants draw, annotate, and debate a topic on large
+                sheets of paper. Below is a selection of past assemblies.</p>
+        </section>
+
+        <section class="assemblies" aria-labelledby="list-heading">
+            <h2 id="list-heading" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+                Assembly list</h2>
+
+            <!-- grid now uses the responsive auto-fit for columns -->
+            <div class="grid" id="list">
+                <!-- Card 1 -->
+                <article class="card" tabindex="0">
+
+                    <!-- downloaded and used pexel images for nicer stock visuals -->
+                    <img src="./images/climatecare.jpg" alt="Climate Care Image">
+                    <h3>Climate & Care — Bern 2023</h3>
+                    <p>Exploring climate justice through mutual aid practices and local infrastructures.</p>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="card" tabindex="0">
+                    <img src="./images/londonhousing.jpg" alt="London House">
+                    <h3>Housing & Commons — London 2022</h3>
+                    <p>Neighborhood visions for shared spaces and public resources.</p>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="card" tabindex="0">
+                    <img src="./images/labor.jpg" alt="Worker">
+                    <h3>Debt, Power, Solidarity — NYC 2021</h3>
+                    <p>Public discussion on debt abolition, labor, and care networks.</p>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="card" tabindex="0">
+                    <img src="./images/education.jpg" alt="Community study room">
+                    <h3>Education as Commons — Nairobi 2024</h3>
+                    <p>Designing community-run study rooms and free curricula.</p>
+                </article>
+            </div>
+
+            <!-- CTA row: fixed missing closing tags and removed duplicate ids -->
+            <div class="cta">
+                <button class="btn" id="more">Load more</button>
+                <small style="color:#666">Showing recent assemblies — click load more to reveal examples (demo).</small>
+            </div>
+        </section>
+
+        <footer>
+            <small>&copy; Museum of Care — Visual Assemblies</small>
+        </footer>
+    </div>
+
+    <!-- moved the js code to its own file and linked it with the html for easier maintenance -->
+    <script src="script.js"></script>
+</body>
+
+</html>

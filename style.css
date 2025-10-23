@@ -1,0 +1,206 @@
+/* Ensures consistent box-sizing to avoid layout surprises across different browsers */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    /* fallback stack for better compatibility*/
+    color: #111;
+    background: #ffffff;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    /* for better text rendering on webkit */
+    -moz-osx-font-smoothing: grayscale;
+    /* for better text rendering on firefox or macOS */
+}
+
+/* Page container */
+.container {
+    max-width: 1200px;
+    /* increased max width for larger screens */
+    margin: 0 auto;
+    /* center align */
+    padding: 24px;
+    /* added padding for better spacing */
+}
+
+/* Header / nav */
+header {
+    margin-bottom: 18px;
+    /* spacing below header */
+}
+
+#title {
+    font-size: 2rem;
+    /* scaled down from the fixed px for responsiveness */
+    margin: 8px 0 10px 0;
+    line-height: 1.1;
+}
+
+#title .muted {
+    color: #6b6b6b;
+    font-weight: 400;
+    font-size: 0.9em;
+}
+
+nav ul {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    /* removed bullets from the list */
+    padding-left: 0;
+    margin: 8px 0;
+    flex-wrap: wrap;
+    /* allows nav to wrap on small screens */
+}
+
+nav a {
+    color: #222;
+    text-decoration: underline;
+    padding: 6px 8px;
+    border-radius: 6px;
+    /* rounded the corners for better aesthetics */
+}
+
+nav a:focus,
+nav a:hover {
+    outline: 2px solid #ddd;
+    /* improved focus outline for accessibility */
+    background: #fafafa;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    /* rounded the corners for better aesthetics */
+    margin-bottom: 20px;
+    background: #fafafa;
+}
+
+.hero h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.hero p {
+    max-width: 70ch;
+    margin: 8px 0 0 0;
+}
+
+
+/* Responsive grid: used auto-fit with minmax for adaptability */
+/* Replaced JS resizing and fixed the 3/4 column rules */
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* responsive grid */
+    margin-top: 16px;
+}
+
+/* Card */
+.card {
+    border: 1px solid #e0e0e0;
+    /* softened the border more */
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    /* made title/description stack consistently */
+    transition: transform .12s ease, box-shadow .12s ease;
+    /* smooth hover effects */
+}
+
+.card:focus-within,
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.06);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    /* rounded image corners to match the card */
+    display: block;
+    margin-bottom: 10px;
+    object-fit: cover;
+    /* ensures images cover the area without distortion */
+    height: 240px;
+    /* set images at a fixed height */
+}
+
+.card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+}
+
+.card p {
+    margin: 0;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+/* CTA */
+.cta {
+    margin: 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    /* allows buttons to wrap on small screens */
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid #000;
+    background: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:active,
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    border-top: 1px solid #eee;
+    padding: 16px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Adjustments for small screens */
+@media (max-width: 640px) {
+    #title {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 0.98rem;
+    }
+
+    .cta {
+        justify-content: center;
+    }
+}
